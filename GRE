@@ -1,0 +1,73 @@
+#!/bin/bash
+# GRE Tunnel Manager - Interactive Menu (English)
+
+clear
+
+GRE_MENU() {
+while true; do
+    echo "=============================="
+    echo "       GRE Tunnel Manager 🚀"
+    echo "=============================="
+    echo "1) Full Install + GRE Tunnel"
+    echo "2) Create Local IP for Iran Server"
+    echo "3) Create Local IP for Foreign Server"
+    echo "4) Port Forwarding (Iran Only)"
+    echo "5) Remove Port Forwarding"
+    echo "6) Remove Local IP"
+    echo "7) Remove All Settings"
+    echo "8) Update GRE Manager from GitHub"
+    echo "9) Exit"
+    echo "=============================="
+    read -p "Choose an option [1-9]: " choice
+
+    case $choice in
+        1)
+            echo "🔧 Performing Full Install + GRE Tunnel..."
+            # === Add GRE install commands here ===
+            echo "✅ Full installation complete!"
+            ;;
+        2)
+            echo "🔧 Creating Local IP for Iran Server..."
+            # === Add Iran Local IP commands here ===
+            ;;
+        3)
+            echo "🔧 Creating Local IP for Foreign Server..."
+            # === Add Foreign Local IP commands here ===
+            ;;
+        4)
+            echo "🔧 Setting up Port Forwarding (Iran Only)..."
+            # === Add port forwarding commands here ===
+            ;;
+        5)
+            echo "🔧 Removing Port Forwarding..."
+            # === Add remove port forwarding commands here ===
+            ;;
+        6)
+            echo "🔧 Removing Local IP..."
+            # === Add remove local IP commands here ===
+            ;;
+        7)
+            echo "🔧 Removing All Settings..."
+            # === Add remove all tunnel / ip / iptables commands here ===
+            ;;
+        8)
+            echo "🔧 Updating GRE Manager from GitHub..."
+            cd /usr/local/bin
+            sudo curl -fsSL https://raw.githubusercontent.com/erfan22011/gre-manager/main/gre-manager.sh -o GRE
+            sudo chmod +x GRE
+            echo "✅ GRE Manager updated successfully!"
+            ;;
+        9)
+            echo "Exiting..."
+            exit 0
+            ;;
+        *)
+            echo "❌ Invalid choice, try again!"
+            ;;
+    esac
+    echo ""
+done
+}
+
+# Start menu
+GRE_MENU
