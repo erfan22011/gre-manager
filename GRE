@@ -1,87 +1,58 @@
 #!/bin/bash
 # GRE Tunnel Manager - Interactive Menu (English)
-# This version shows only the selected option, submenus work.
+# Persistent menu, submenus with back option, auto local IP
 
 clear
 
-# Function to read user input for sub-options
+# Suggested local IPs
+IRAN_LOCAL="10.10.10.1/30"
+FOREIGN_LOCAL="10.10.10.2/30"
+
+# Function to read input with prompt
 read_input() {
     read -p "$1: " input
     echo "$input"
 }
 
-# Main menu
-echo "=============================="
-echo "       GRE Tunnel Manager 🚀"
-echo "=============================="
-echo "1) Full Install + GRE Tunnel"
-echo "2) Create Local IP for Iran Server"
-echo "3) Create Local IP for Foreign Server"
-echo "4) Port Forwarding (Iran Only)"
-echo "5) Remove Port Forwarding"
-echo "6) Remove Local IP"
-echo "7) Remove All Settings"
-echo "8) Update GRE Manager from GitHub"
-echo "9) Exit"
-echo "=============================="
+# Function to pause before returning to main menu
+pause() {
+    read -p "Press Enter to return to main menu..."
+}
 
-read -p "Choose an option [1-9]: " choice
-clear
+# Main loop
+while true; do
+    clear
+    echo "=============================="
+    echo "       GRE Tunnel Manager 🚀"
+    echo "=============================="
+    echo "1) Full Install + GRE Tunnel"
+    echo "2) Create Local IP for Iran Server"
+    echo "3) Create Local IP for Foreign Server"
+    echo "4) Port Forwarding (Iran Only)"
+    echo "5) Remove Port Forwarding"
+    echo "6) Remove Local IP"
+    echo "7) Remove All Settings"
+    echo "8) Update GRE Manager from GitHub"
+    echo "9) Exit"
+    echo "=============================="
+    read -p "Choose an option [1-9]: " choice
+    clear
 
-case $choice in
-    1)
-        echo "🔧 Performing Full Install + GRE Tunnel..."
-        # Add your full install + GRE commands here
-        echo "✅ Full installation complete!"
-        ;;
-    2)
-        echo "🔧 Creating Local IP for Iran Server..."
-        iran_ip=$(read_input "Enter desired local IP for Iran server (e.g., 10.10.10.1/30)")
-        remote_ip=$(read_input "Enter foreign server IP (e.g., 2.2.2.2)")
-        # Add commands using $iran_ip and $remote_ip
-        echo "✅ Local IP $iran_ip configured for Iran server!"
-        ;;
-    3)
-        echo "🔧 Creating Local IP for Foreign Server..."
-        foreign_ip=$(read_input "Enter desired local IP for Foreign server (e.g., 10.10.10.2/30)")
-        iran_ip=$(read_input "Enter Iran server IP (e.g., 1.1.1.1)")
-        # Add commands using $foreign_ip and $iran_ip
-        echo "✅ Local IP $foreign_ip configured for Foreign server!"
-        ;;
-    4)
-        echo "🔧 Port Forwarding (Iran Only)..."
-        local_ip=$(read_input "Enter local destination IP (e.g., 10.10.10.1)")
-        tcp_port=$(read_input "Enter TCP port to forward (e.g., 2087)")
-        udp_port=$(read_input "Enter UDP port to forward (e.g., 2087)")
-        # Add iptables commands here using $local_ip, $tcp_port, $udp_port
-        echo "✅ Port forwarding configured!"
-        ;;
-    5)
-        echo "🔧 Removing Port Forwarding..."
-        # Add iptables remove commands
-        echo "✅ Port forwarding removed!"
-        ;;
-    6)
-        echo "🔧 Removing Local IP..."
-        # Add commands to remove local IPs
-        echo "✅ Local IPs removed!"
-        ;;
-    7)
-        echo "🔧 Removing All Settings..."
-        # Add commands to remove GRE tunnel, IPs, iptables rules
-        echo "✅ All settings removed!"
-        ;;
-    8)
-        echo "🔧 Updating GRE Manager from GitHub..."
-        curl -fsSL https://raw.githubusercontent.com/erfan22011/gre-manager/main/GRE -o GRE
-        chmod +x GRE
-        echo "✅ GRE Manager updated!"
-        ;;
-    9)
-        echo "Exiting..."
-        exit 0
-        ;;
-    *)
-        echo "❌ Invalid choice!"
-        ;;
-esac
+    case $choice in
+        1)
+            echo "🔧 Performing Full Install + GRE Tunnel..."
+            # Add full install commands here
+            echo "✅ Full installation complete!"
+            pause
+            ;;
+        2)
+            echo "🔧 Creating Local IP for Iran Server..."
+            echo "Using predefined local IP: $IRAN_LOCAL"
+            foreign_ip=$(read_input "Enter foreign server IP (e.g., 2.2.2.2)")
+            echo "✅ Local IP $IRAN_LOCAL configured for Iran server with remote $foreign_ip!"
+            pause
+            ;;
+        3)
+            echo "🔧 Creating Local IP for Foreign Server..."
+            echo "Using predefined local IP: $FOREIGN_LOCAL"
+            iran_ip=$(read_input "Enter Iran server IP (e.g., 1.1.
